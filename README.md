@@ -1,272 +1,133 @@
+<p align="center">
+  <strong>English</strong> · <a href="README.ru.md">Русский</a>
+</p>
+
 <div align="center">
-  <img src="static/avatar_default.png" width="180" alt="Мия AI">
+  <img src="static/avatar_default.png" width="128" alt="Mia AI">
 
-  # 🎀 Мия — Голосовой ИИ-ассистент и Telegram-бот для Windows
+  # Mia — Offline-First AI Voice Assistant & Telegram Bot
 
-  **Твой персональный автономный ИИ-компаньон с голосовым управлением, полным контролем над ПК, аниме-стилем и веб-панелью Astra**
+  Personal Windows AI companion with offline voice recognition/synthesis, PC control, Telegram bot, and the Astra web dashboard.
 
-  [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-  [![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-  [![Telegram](https://img.shields.io/badge/Telegram_Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://core.telegram.org/bots)
-  [![Ollama](https://img.shields.io/badge/Ollama-Offline_LLM-black?style=for-the-badge)](https://ollama.com)
-  [![License](https://img.shields.io/badge/License-MIT-a78bfa?style=for-the-badge)](LICENSE)
+  [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+  [![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+  [![Ollama](https://img.shields.io/badge/Ollama-Offline%20LLM-1f2328?style=flat-square)](https://ollama.com)
+  [![Telegram](https://img.shields.io/badge/Telegram-Bot-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/bots)
+  [![License](https://img.shields.io/badge/License-MIT-7c6cf0?style=flat-square)](LICENSE)
+
+  [Project Page](https://dizofdx.github.io/mia-assistant/)
 </div>
 
----
+<!-- Screenshots: add clean captures of the Astra web dashboard (no tokens, IDs, or personal data) -->
 
-## 🌟 Возможности Мии
+## Key Features
 
-- 🎙️ **100% Офлайн голос** — распознавание речи (Whisper) + живой эмоциональный синтез речи (Silero TTS), работает без интернета и задержек!
-- 🧠 **Умный мозг** — локальная модель (Ollama Qwen 2.5) или сверхмощный облачный DeepSeek V4 с вызовом 60+ системных инструментов.
-- 📱 **Личный Telegram-бот** — управляй домашним компьютером прямо со смартфона из любой точки планеты (текстом или голосовыми!).
-- 🌐 **Киберпанк Веб-панель Astra** — мониторинг процессора/ОЗУ/дисков, статус ассистента, интерактивный чат и визуальный редактор сценариев.
-- 🎵 **Мультимедиа & Музыка** — запуск Яндекс Музыки («Моя волна»), поиск на YouTube, переключение треков, умное приглушение звука при разговоре (Audio Ducking).
-- 💻 **Полный контроль над Windows** — запуск любых программ, свернуть/закрыть окна, сделать скриншот, заблокировать ПК.
-- ⚡ **Визуальные сценарии** — автоматизация действий в один клик или по одной голосовой фразе (например, режим «Отдых»).
-- 📲 **PWA Мобильный пульт** — веб-приложение для смартфона по локальной Wi-Fi сети.
+- **100% offline voice pipeline:** speech-to-text (**Whisper**) + expressive text-to-speech (**Silero TTS**) with zero cloud dependency.
+- **Flexible LLM brain:** local **Ollama** (`qwen2.5:3b-instruct` / `7b-instruct`) or cloud **DeepSeek** / any OpenAI-compatible endpoint with 60+ system tool calls.
+- **Personal Telegram bot:** control your home PC remotely via text or voice messages, locked to your own `ADMIN_ID`.
+- **Astra web dashboard & PWA remote:** monitor CPU/RAM/disks, check assistant status, chat, and manage automation scenarios from desktop or phone over Wi-Fi.
+- **Windows automation & media:** launch apps, manage windows, take screenshots, lock PC, control volume with audio ducking, and run YouTube / Yandex Music.
+- **Visual scenarios:** trigger multi-step routines (*Rest*, *Focus*, *Game mode*) with one click or a single voice phrase.
 
----
+## Quick Start
 
-## 🚀 Быстрый старт: Установка
+### Option 1: Windows Installer (`MiaInstaller.exe`)
 
-### Вариант 1: Установка в 1 клик через Инсталлятор (Рекомендуется)
-1. Скачай готовый инсталлятор **`MiaInstaller.exe`** из [релизов репозитория](https://github.com/dizofdx/mia-assistant/releases) или корня проекта.
-2. Запусти файл `MiaInstaller.exe` и следуй подсказкам установщика.
-3. Программа создаст удобный ярлык на рабочем столе и установит все необходимые компоненты!
+1. Download **`MiaInstaller.exe`** from the repository root (`main` branch).
+2. Run the installer and follow the setup wizard.
+3. Launch Mia from the created desktop shortcut.
 
----
+### Option 2: Run from Source (Windows 10/11 x64, Python 3.11+)
 
-### Вариант 2: Запуск из исходного кода (Для разработчиков)
-
-#### 1. Требования
-- **ОС:** Windows 10 или 11 (64-bit)
-- **Python:** 3.11 или 3.12+ ([python.org](https://www.python.org/downloads/))
-- **Git:** установлен на компьютере
-
-#### 2. Клонирование и установка зависимостей
-```bash
-# 1. Клонируй репозиторий
+```powershell
 git clone https://github.com/dizofdx/mia-assistant.git
 cd mia-assistant
 
-# 2. Создай виртуальное окружение (рекомендуется)
 python -m venv venv
 venv\Scripts\activate
-
-# 3. Установи зависимости
 pip install -r requirements.txt
-```
 
----
+Copy-Item config.example.py config.py
+# Fill in your Telegram token, ADMIN_ID, and LLM settings inside config.py
 
-## 🤖 Пошаговая инструкция: Как создать и подключить СВОЕГО бота
-
-С Мией ты получаешь собственного персонального бота в Telegram, через которого можно отправлять голосовые команды, получать скриншоты экрана ПК, запускать программы и музыку, где бы ты ни находился.
-
-### Шаг 1: Создание бота в Telegram через @BotFather
-1. Открой Telegram и введи в поиске **`@BotFather`** (официальный бот с синей галочкой) либо перейди по ссылке: [t.me/BotFather](https://t.me/BotFather).
-2. Нажми кнопку **«Запустить»** (или отправь `/start`).
-3. Отправь команду:
-   ```text
-   /newbot
-   ```
-4. Введи отображаемое имя для своего ассистента (например: `Моя Мия` или `JARVIS AI`).
-5. Введи юзернейм бота на латинице, который обязательно оканчивается на `_bot` (например: `MyMiaSmart_bot` или `AlexPersonalMia_bot`).
-6. **Готово!** `@BotFather` пришлет сообщение с HTTP API токеном вида:
-   ```text
-   1234567890:AAH_ABCdef1234567890XYZ_Example
-   ```
-   > ⚠️ **Сохрани этот токен!** Он потребуется на Шаге 3.
-
----
-
-### Шаг 2: Получение твоего Telegram ID (Защита от посторонних)
-Чтобы посторонние пользователи в Telegram не могли управлять твоим компьютером, Мия слушается **только своего владельца** (твой `ADMIN_ID`).
-
-1. Найди в Telegram бота **`@userinfobot`** (или `@getmyid_bot`).
-2. Нажми **«Запустить»** (`/start`).
-3. Бот ответит твоим профилем. Найди строку:
-   ```text
-   Id: 123456789
-   ```
-4. Скопируй эти цифры — это твой персональный Telegram ID.
-
----
-
-### Шаг 3: Настройка `config.py`
-В корне проекта находится файл-шаблон `config.example.py`.
-
-1. Создай рабочий файл конфигурации:
-   ```powershell
-   # В PowerShell:
-   Copy-Item config.example.py config.py
-
-   # Или в командной строке CMD:
-   copy config.example.py config.py
-   ```
-2. Открой созданный `config.py` в любом текстовом редакторе (Блокнот, VS Code, Notepad++).
-3. Найди строки Telegram и вставь свои полученные данные:
-   ```python
-   # Твой токен от @BotFather:
-   TG_TOKEN = "ВСТАВЬ_СЮДА_СВОЙ_ТОКЕН"
-
-   # Твой числовой ID от @userinfobot (число БЕЗ кавычек!):
-   ADMIN_ID = 123456789
-   ```
-4. Сохрани файл.
-
----
-
-### Шаг 4: Выбор и настройка «Мозга» ИИ (LLM)
-
-#### 🔹 Вариант А: 100% Локально и бесплатно через Ollama (Рекомендуется)
-1. Скачай и установи **[Ollama для Windows](https://ollama.com/download/windows)**.
-2. Открой терминал и скачай быструю модель Qwen 2.5:
-   ```bash
-   ollama run qwen2.5:3b-instruct
-   ```
-   *(Если у тебя мощная видеокарта от 8GB VRAM, можно взять модель умнее: `ollama run qwen2.5:7b-instruct`)*
-3. В `config.py` по умолчанию уже всё настроено на Ollama:
-   ```python
-   LLM_BASE_URL = "http://127.0.0.1:11434/v1"
-   LLM_API_KEY  = "ollama"
-   LLM_MODEL    = "qwen2.5:3b-instruct"
-   ```
-
-#### 🔹 Вариант Б: Облачный DeepSeek API (Быстро и недорого)
-Если не хочешь нагружать свой ПК:
-1. Зарегистрируйся на [platform.deepseek.com](https://platform.deepseek.com) и получи API-ключ.
-2. В `config.py` укажи:
-   ```python
-   LLM_BASE_URL = "https://api.deepseek.com"
-   LLM_API_KEY  = "sk-твой_ключ_от_deepseek"
-   LLM_MODEL    = "deepseek-chat"
-   ```
-
----
-
-### Шаг 5: Кастомизация бота под себя (Имя, Голос, Характер)
-
-Ты можешь легко превратить Мию в сурового мужского помощника **JARVIS** или оставить задорной аниме-тян:
-
-1. **Имя голосовой активации (Хотворд)** в `config.py`:
-   ```python
-   # Для Мии:
-   HOTWORD_NAMES = ["мия", "миечка", "мика", "mia"]
-
-   # Для Джарвиса:
-   HOTWORD_NAMES = ["джарвис", "jarvis"]
-   ```
-
-2. **Голос (Silero TTS)** в `config.py`:
-   ```python
-   # "xenia" — задорный женский/аниме голос
-   # "aidar" — уверенный мужской голос (Джарвис)
-   # "baya"  — мягкий спокойный женский голос
-   SILERO_SPEAKER = "xenia"
-   ```
-
-3. **Характер и поведение (`SYSTEM_PROMPT`)**:
-   Отредактируй текстовый промпт `SYSTEM_PROMPT` в `config.py`, чтобы задать ассистенту любые правила поведения, любимый юмор или стиль общения.
-
----
-
-### Шаг 6: Запуск ассистента!
-
-В терминале запусти:
-```bash
 python main.py
 ```
 
-После старта:
-- 🎙️ **Голос**: скажи в микрофон «Мия» (или выбранное имя) — прозвучит звуковой сигнал активации, после чего говори команду!
-- 🌐 **Веб-панель**: открой браузер по адресу [http://localhost:8000](http://localhost:8000)
-- 📱 **Telegram**: открой своего созданного бота в Telegram и напиши `/start` или пришли голосовое сообщение.
+After startup:
+- **Voice:** say the wake word (`"Mia"` / `"Мия"` or your custom `HOTWORD_NAMES`).
+- **Web dashboard:** open `http://localhost:8000` (or `http://<PC_LAN_IP>:8000` from your phone to install as a PWA).
+- **Telegram:** open your bot and send `/start` or a voice note.
 
----
+<details>
+<summary><b>Step-by-step Telegram & LLM Setup</b></summary>
 
-## 📱 Мобильный пульт управления (PWA)
-
-Ты можешь открывать веб-панель управления со смартфона по домашней сети Wi-Fi:
-1. Узнай локальный IP-адрес своего компьютера в сети (команда `ipconfig` в терминале, например `192.168.1.105`).
-2. Открой браузер на телефоне (Safari / Chrome) и перейди по адресу:
-   ```text
-   http://192.168.1.105:8000
+1. **Create a bot via [`@BotFather`](https://t.me/BotFather):** send `/newbot`, choose a name and a username ending in `_bot`, and save the HTTP API token.
+2. **Find your Telegram ID** via `@userinfobot` (or `@getmyid_bot`) so only you can control your PC (`ADMIN_ID`).
+3. **Edit `config.py`** (never commit it):
+   ```python
+   TG_TOKEN = "<YOUR_BOT_TOKEN>"
+   ADMIN_ID = 123456789  # integer, without quotes
    ```
-3. В меню браузера нажми **«На экран "Домой"»** / **«Установить приложение»**.
-4. Теперь у тебя на экране телефона полноценный пульт с кнопками сценариев, мониторингом ПК и чатом!
+4. **Choose your LLM backend:**
+   - **Local Ollama (free, offline):** install [Ollama for Windows](https://ollama.com/download/windows), run `ollama run qwen2.5:3b-instruct` (or `7b-instruct` with 8 GB+ VRAM). Default config points to `http://127.0.0.1:11434/v1`.
+   - **Cloud DeepSeek:** get an API key at [platform.deepseek.com](https://platform.deepseek.com) and set `LLM_BASE_URL = "https://api.deepseek.com"`, `LLM_API_KEY = "<YOUR_API_KEY>"`, `LLM_MODEL = "deepseek-chat"`.
+5. **Customize persona & voice** in `config.py`: `HOTWORD_NAMES`, `SILERO_SPEAKER` (`xenia`, `aidar`, `baya`), and `SYSTEM_PROMPT`.
 
----
+</details>
 
-## 🎙️ Примеры команд
+<details>
+<summary><b>Example Commands</b></summary>
 
-| Команда (голосом или в Telegram) | Что делает Мия |
-|-----------------------------------|----------------|
-| *«Мия, включи мою волну»* | Запускает Яндекс Музыку в браузере |
-| *«Мия, сделай скриншот»* | Делает скриншот экрана (в Telegram сразу присылает фото) |
-| *«Мия, открой YouTube»* | Запускает YouTube в браузере |
-| *«Мия, запусти сценарий отдых»* | Выполняет цепочку: открывает YouTube, включает музыку и приглушает свет |
-| *«Мия, какая загрузка процессора?»* | Проверяет загрузку CPU, RAM и свободное место на дисках |
-| *«Мия, сделай потише / погромче»* | Плавно регулирует системную громкость Windows |
-| *«Мия, закрой активное окно»* | Закрывает текущую программу |
-| *«Мия, заблокируй компьютер»* | Мгновенно блокирует экран Windows (Win+L) |
-| *«Дипсик, напиши скрипт на Python...»* | Передает сложную задачу мощной модели кодера DeepSeek |
+| Command (Voice or Telegram) | Action |
+| :--- | :--- |
+| *"Mia, play my wave"* | Opens Yandex Music in the browser |
+| *"Mia, take a screenshot"* | Captures screen (sends photo to Telegram) |
+| *"Mia, open YouTube"* | Launches YouTube |
+| *"Mia, run rest scenario"* | Chains multiple actions defined in `scenarios/` |
+| *"Mia, what's CPU load?"* | Reports CPU, RAM, and free disk space |
+| *"Mia, volume up / down"* | Adjusts Windows system volume |
+| *"Mia, close active window"* | Closes the foreground app |
+| *"Mia, lock PC"* | Locks Windows immediately (`Win+L`) |
 
----
+</details>
 
-## 📁 Структура проекта
+<details>
+<summary><b>Project Structure</b></summary>
 
-```
+```text
 mia-assistant/
-├── main.py              # Главная точка входа: запуск всех подсистем
-├── brain.py             # Интеллект ассистента (LLM, память, tool-calling)
-├── tools.py             # 60+ системных инструментов для управления Windows
-├── web_panel.py         # FastAPI веб-сервер и REST API
-├── web_ui.html          # Киберпанк веб-интерфейс дашборда Astra
-├── voice.py             # Локальный синтез речи Silero TTS (офлайн)
-├── voice_input.py       # Локальное распознавание речи Whisper (офлайн)
-├── hotword.py           # Фоновый детектор голосового имени («Мия»)
-├── tg_bot.py            # Полнофункциональный Telegram-бот
-├── scenarios.py         # Движок выполнения сценариев
-├── visual_commands.py   # Визуальный редактор потоков и автоматизаций
-├── config.example.py    # Шаблон конфигурации для создания своего бота
-├── config.py            # Твоя персональная конфигурация (не передается чужим)
-├── memory.py            # Долговременная память фактов и диалогов
-├── audio_utils.py       # Аудио-эффекты, микширование и ducking
-├── tray.py              # Иконка в системном трее Windows
-├── MiaInstaller.exe     # Готовый установщик для Windows в 1 клик
-├── scenarios/           # JSON-файлы сценариев («отдых», «работа» и др.)
-├── static/              # Аватар, звуки и стили веб-панели
-└── requirements.txt     # Зависимости Python
+├── main.py              # Entry point launching all subsystems
+├── brain.py             # LLM routing, memory, and tool-calling
+├── tools.py             # 60+ Windows control tools
+├── web_panel.py         # FastAPI server & REST API
+├── web_ui.html          # Astra cyberpunk dashboard UI
+├── voice.py             # Offline Silero TTS synthesis
+├── voice_input.py       # Offline Whisper transcription
+├── hotword.py           # Background wake-word detector
+├── tg_bot.py            # Telegram bot interface
+├── scenarios.py         # Scenario execution engine
+├── visual_commands.py   # Visual automation flow editor
+├── config.example.py    # Configuration template (copy to config.py)
+├── memory.py            # Long-term memory & chat history
+├── audio_utils.py       # Audio mixing & ducking
+├── tray.py              # Windows system tray icon
+├── MiaInstaller.exe     # Prebuilt Windows installer
+├── scenarios/           # JSON automation scenarios
+├── static/              # Avatar, icons, and web assets
+└── requirements.txt     # Python dependencies
 ```
 
----
-
-## 🛠️ Возможные вопросы и устранение неполадок
-
-<details>
-<summary><b>1. Бот в Telegram не отвечает или выдает ошибку сети</b></summary>
-В некоторых регионах прямой доступ к Telegram Bot API может блокироваться провайдером. В `config.py` уже встроено бесплатное Cloudflare Worker зеркало (`TG_API_SERVER`), работающее в РФ без всяких VPN. Если у тебя собственный прокси (v2rayN, Xray), ты можешь просто указать `TG_PROXY = "socks5://127.0.0.1:10809"`.
 </details>
 
 <details>
-<summary><b>2. Мия не реагирует на голос или ложно срабатывает</b></summary>
-Отрегулируй чувствительность микрофона в `config.py`:
-- `HOTWORD_ENERGY_THRESHOLD = 0.0035`: уменьши значение (например, до `0.002`), если микрофон тихий, или увеличь (до `0.005`), если в комнате шумно.
+<summary><b>Troubleshooting</b></summary>
+
+- **Telegram bot cannot connect:** `config.py` supports configuring a custom Bot API mirror (`TG_API_SERVER`) or local SOCKS5 proxy (`TG_PROXY = "socks5://127.0.0.1:10809"`).
+- **Wake word misses or false-triggers:** tune `HOTWORD_ENERGY_THRESHOLD` in `config.py` (default `0.0035` — lower for quiet mics, raise for noisy rooms).
+- **Coding / complex prompts:** pair local Ollama for daily commands with DeepSeek or any OpenAI-compatible endpoint.
+
 </details>
 
-<details>
-<summary><b>3. Где взять ключ для эксперта DeepSeek / Кодера?</b></summary>
-Для базовых задач локальная Ollama с моделью `qwen2.5:3b-instruct` работает абсолютно бесплатно и полностью офлайн. Для сложных вопросов по программированию ты можешь бесплатно получить токен на [platform.deepseek.com](https://platform.deepseek.com) или указать любой OpenAI-совместимый эндпоинт.
-</details>
+## License
 
----
-
-## 📄 Лицензия
-
-Распространяется под лицензией **MIT**. Проект полностью открыт для модификации, создания собственных форков и использования!
-
-<div align="center">
-  <p>Сделано с 💜 для сообщества</p>
-  <p><sub>Мия — твой верный цифровой напарник на каждый день</sub></p>
-</div>
+MIT — see [LICENSE](LICENSE).
