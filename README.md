@@ -15,7 +15,7 @@
   [![Telegram](https://img.shields.io/badge/Telegram-Bot-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/bots)
   [![License](https://img.shields.io/badge/License-MIT-7c6cf0?style=flat-square)](LICENSE)
 
-  [Project Page](https://dizofdx.github.io/mia-assistant/)
+  [Project Page](https://dizofdx.github.io/mia-assistant/gh-pages/)
 </div>
 
 <!-- Screenshots: add clean captures of the Astra web dashboard (no tokens, IDs, or personal data) -->
